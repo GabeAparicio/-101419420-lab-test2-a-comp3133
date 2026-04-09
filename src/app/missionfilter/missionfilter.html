@@ -1,0 +1,36 @@
+<section class="filter-card">
+	<div>
+		<p class="eyebrow">Mission Filter</p>
+		<h3>Search launches</h3>
+		<p class="subtitle">Filter by year or search by mission name or rocket.</p>
+	</div>
+
+	<div class="controls">
+		<mat-form-field appearance="outline" class="search-field">
+			<mat-label>Search</mat-label>
+			<input
+				matInput
+				type="text"
+				[value]="searchTerm"
+				(input)="updateSearchTerm($any($event.target).value)"
+				placeholder="Mission name or rocket"
+			/>
+			<mat-icon matSuffix>search</mat-icon>
+		</mat-form-field>
+
+		<mat-form-field appearance="outline" class="year-select">
+			<mat-label>Launch year</mat-label>
+			<mat-select [value]="selectedYear" (selectionChange)="selectYear($event.value)">
+				<mat-option value="">All years</mat-option>
+				@for (year of years; track year) {
+					<mat-option [value]="year">{{ year }}</mat-option>
+				}
+			</mat-select>
+		</mat-form-field>
+
+		<button mat-stroked-button type="button" class="reset-button" (click)="clearFilter()">
+			<mat-icon>restart_alt</mat-icon>
+			<span>Reset</span>
+		</button>
+	</div>
+</section>

@@ -1,0 +1,83 @@
+<main class="details-shell">
+	<a mat-stroked-button class="back-button" routerLink="/missions">
+		<mat-icon>arrow_back</mat-icon>
+		Back to launches
+	</a>
+
+	@if (loading) {
+		<section class="details-state">
+			<mat-spinner diameter="52"></mat-spinner>
+			<p>Loading mission details...</p>
+		</section>
+	} @else if (errorMessage) {
+		<section class="details-state error-state">
+			<mat-icon>warning</mat-icon>
+			<p>{{ errorMessage }}</p>
+		</section>
+	} @else if (mission) {
+		<mat-card class="details-card">
+			<div class="details-grid">
+				<div class="details-media">
+					<img [src]="displayPatch()" [alt]="mission.mission_name + ' patch'" />
+				</div>
+
+				<div class="details-copy">
+					<p class="eyebrow">Mission Details</p>
+					<h1>{{ mission.mission_name }}</h1>
+
+					<mat-chip-set>
+						<mat-chip selected>Flight #{{ mission.flight_number }}</mat-chip>
+						<mat-chip selected>{{ mission.launch_year }}</mat-chip>
+						<mat-chip selected>{{ mission.rocket.rocket_name }}</mat-chip>
+					</mat-chip-set>
+
+					<p class="details-text">
+						{{ mission.details || 'No detailed description is available for this mission.' }}
+					</p>
+
+					<mat-divider />
+
+					<div class="info-grid">
+						<div>
+							<span class="label">Rocket Name</span>
+							<strong>{{ mission.rocket.rocket_name }}</strong>
+						</div>
+						<div>
+							<span class="label">Rocket Type</span>
+							<strong>{{ mission.rocket.rocket_type }}</strong>
+						</div>
+						<div>
+							<span class="label">Flight Number</span>
+							<strong>{{ mission.flight_number }}</strong>
+						</div>
+						<div>
+							<span class="label">Launch Year</span>
+							<strong>{{ mission.launch_year }}</strong>
+						</div>
+					</div>
+
+					<div class="link-row">
+						@if (mission.links.article_link) {
+							<a mat-flat-button color="primary" [href]="mission.links.article_link" target="_blank" rel="noopener">
+								<mat-icon>article</mat-icon>
+								Article
+							</a>
+						}
+						@if (mission.links.wikipedia) {
+							<a mat-stroked-button [href]="mission.links.wikipedia" target="_blank" rel="noopener">
+								<mat-icon>public</mat-icon>
+								Wikipedia
+							</a>
+						}
+						@if (mission.links.video_link) {
+							<a mat-stroked-button [href]="mission.links.video_link" target="_blank" rel="noopener">
+								<mat-icon>smart_display</mat-icon>
+								Video
+							</a>
+						}
+					</div>
+				</div>
+			</div>
+		</mat-card>
+	}
+</main>

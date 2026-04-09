@@ -1,0 +1,102 @@
+<main class="page-shell">
+	<div class="layout-shell">
+		<aside class="sidebar-panel">
+			<section class="hero-panel">
+				<div class="hero-copy">
+					<p class="eyebrow">SpaceX Missions</p>
+					<h1>Launches and details in one place.</h1>
+					<p class="hero-text">Browse launches, filter by year, and open a mission details page.</p>
+					<div class="hero-stats">
+						<mat-chip-set aria-label="Mission summary">
+							<mat-chip color="primary" selected>{{ missions.length }} launches loaded</mat-chip>
+							<mat-chip selected>{{ launchYears.length }} launch years</mat-chip>
+							<mat-chip selected>{{ selectedYear || 'All years' }}</mat-chip>
+						</mat-chip-set>
+					</div>
+				</div>
+			</section>
+
+			<app-missionfilter
+				[years]="launchYears"
+				[selectedYear]="selectedYear"
+				[searchTerm]="searchTerm"
+				(yearChange)="onYearChange($event)"
+				(searchTermChange)="onSearchTermChange($event)"
+			/>
+		</aside>
+
+		<section class="content-panel">
+			@if (loading) {
+				<section class="state-panel">
+					<mat-spinner diameter="52"></mat-spinner>
+					<p>Loading SpaceX missions...</p>
+				</section>
+			} @else if (errorMessage) {
+				<section class="state-panel error-state">
+					<mat-icon>warning</mat-icon>
+					<p>{{ errorMessage }}</p>
+				</section>
+			} @else if (missions.length === 0) {
+				<section class="state-panel">
+					<mat-icon>search_off</mat-icon>
+					<p>No launches match the selected year.</p>
+				</section>
+			} @else {
+				<section class="mission-grid">
+					@for (mission of missions; track trackMission($index, mission)) {
+						<mat-card class="mission-card">
+							<img mat-card-image [src]="displayPatch(mission)" [alt]="mission.mission_name + ' patch'" />
+
+							<mat-card-header>
+								<div mat-card-avatar class="mission-avatar">
+									<mat-icon>flight_takeoff</mat-icon>
+								</div>
+								<mat-card-title>{{ mission.mission_name }}</mat-card-title>
+								<mat-card-subtitle>Flight #{{ mission.flight_number }} · {{ mission.launch_year }}</mat-card-subtitle>
+							</mat-card-header>
+
+							<mat-card-content>
+								<p class="details-text">
+									{{ mission.details || 'No mission details were provided for this launch.' }}
+								</p>
+
+								<div class="meta-row">
+									<span><strong>Rocket:</strong> {{ mission.rocket.rocket_name }}</span>
+									<span><strong>Type:</strong> {{ mission.rocket.rocket_type }}</span>
+								</div>
+
+								<div class="link-row">
+									@if (mission.links.article_link) {
+										<a mat-stroked-button [href]="mission.links.article_link" target="_blank" rel="noopener">
+											<mat-icon>article</mat-icon>
+											Article
+										</a>
+									}
+									@if (mission.links.wikipedia) {
+										<a mat-stroked-button [href]="mission.links.wikipedia" target="_blank" rel="noopener">
+											<mat-icon>public</mat-icon>
+											Wikipedia
+										</a>
+									}
+									@if (mission.links.video_link) {
+										<a mat-stroked-button [href]="mission.links.video_link" target="_blank" rel="noopener">
+											<mat-icon>smart_display</mat-icon>
+											Video
+										</a>
+									}
+								</div>
+							</mat-card-content>
+
+							<mat-card-actions align="end">
+								<a mat-flat-button color="primary" [routerLink]="['/missions', mission.flight_number]">
+									View details
+									<mat-icon>arrow_forward</mat-icon>
+								</a>
+							</mat-card-actions>
+						</mat-card>
+					}
+				</section>
+			}
+		</section>
+	</div>
+</main>

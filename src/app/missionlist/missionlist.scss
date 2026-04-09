@@ -1,0 +1,178 @@
+:host {
+	display: block;
+}
+
+.page-shell {
+	width: min(1200px, calc(100% - 2rem));
+	margin: 0 auto;
+	padding: 2rem 0 3rem;
+}
+
+.layout-shell {
+	display: grid;
+	grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+	gap: 1.5rem;
+	align-items: start;
+}
+
+.sidebar-panel {
+	display: grid;
+	gap: 1rem;
+	position: sticky;
+	top: 1.25rem;
+}
+
+.hero-panel {
+	display: block;
+	padding: 0 0 0.75rem;
+	border: 1px solid var(--space-border);
+	border-width: 0 0 1px;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.hero-copy h1 {
+	margin: 0.35rem 0 0;
+	max-width: 16ch;
+	font-size: clamp(1.8rem, 4vw, 2.6rem);
+	line-height: 1.1;
+	font-weight: 700;
+}
+
+.eyebrow {
+	margin: 0;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	color: var(--space-accent-2);
+	font-size: 0.78rem;
+	font-weight: 700;
+}
+
+.hero-text {
+	max-width: 58ch;
+	margin: 0.75rem 0 0;
+	color: var(--space-muted);
+	line-height: 1.65;
+}
+
+.hero-stats {
+	margin-top: 1rem;
+}
+
+.content-panel {
+	min-width: 0;
+}
+
+.state-panel {
+	display: grid;
+	place-items: center;
+	gap: 1rem;
+	min-height: 220px;
+	margin-top: 1.5rem;
+	border: 1px solid var(--space-border);
+	border-radius: 1rem;
+	background: var(--space-surface);
+	color: var(--space-muted);
+}
+
+.state-panel mat-icon {
+	width: 2.5rem;
+	height: 2.5rem;
+	font-size: 2.5rem;
+}
+
+.error-state {
+	color: #ffb4a0;
+}
+
+.mission-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 1.25rem;
+	margin-top: 1.5rem;
+}
+
+.mission-card {
+	overflow: hidden;
+	border-radius: 1rem;
+	background: var(--space-surface);
+	border: 1px solid var(--space-border);
+	color: var(--space-text);
+	box-shadow: none;
+}
+
+.mission-card img {
+	height: 190px;
+	object-fit: cover;
+	background: #f0f2f5;
+}
+
+.mission-avatar {
+	display: grid;
+	place-items: center;
+	color: var(--space-accent-2);
+	background: #f3f4f6;
+}
+
+.mission-avatar mat-icon {
+	width: 1.3rem;
+	height: 1.3rem;
+	font-size: 1.3rem;
+}
+
+.details-text {
+	margin: 0.75rem 0 1rem;
+	color: var(--space-muted);
+	line-height: 1.65;
+}
+
+.meta-row {
+	display: grid;
+	gap: 0.45rem;
+	margin-bottom: 1rem;
+	color: var(--space-accent);
+}
+
+.link-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+}
+
+.link-row a mat-icon {
+	margin-right: 0.3rem;
+}
+
+.mission-card mat-card-actions a mat-icon {
+	margin-left: 0.35rem;
+}
+
+@media (max-width: 900px) {
+	.layout-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.sidebar-panel {
+		position: static;
+	}
+
+	.hero-panel {
+		padding-bottom: 0.5rem;
+	}
+}
+
+@media (max-width: 600px) {
+	.page-shell {
+		width: min(100% - 1rem, 1200px);
+		padding-top: 1rem;
+	}
+
+	.hero-panel {
+		padding-bottom: 0.5rem;
+	}
+
+	.mission-card img {
+		height: 180px;
+	}
+}
